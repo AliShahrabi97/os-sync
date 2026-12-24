@@ -1,0 +1,53 @@
+# OS Sync settings. Copy this file to ~/.config/ossync/config.toml and fill it in,
+# or pass --config FILE. Until [areas] and the two Notion databases are filled in,
+# the app says "Not set up yet" and syncs nothing.
+# The Notion token never goes here: use the Keychain item "ossync-notion" or NOTION_TOKEN.
+
+root = "~/Desktop"
+ignore_top_level = []          # top-level Desktop folders the app leaves alone
+projects_dir = "Projects"
+topics_dir = "Topics"
+library_dir = "Library"
+archived_dir = "_Archived"
+marker_name = ".os.json"
+create_folders_for_archived = false
+similarity_threshold = 0.82
+journal_path = "~/.config/ossync/journal.log"  # relative paths: relative to this file
+state_dir = "~/.config/ossync/state"   # status.json, settings.json, snoozed.json, sync.lock
+
+# One line per Area: folder name on the Desktop = Area name in Notion.
+[areas]
+"Work" = "Work"
+"Health" = "Health"
+"Home" = "Home"
+
+[notion]
+# Data source IDs (Notion API 2025-09-03): the 32-hex-digit ID of each database's data
+# source, found in the database's settings in Notion. Areas & Topics and Projects are
+# needed; Library and Notes are optional (empty: not read).
+areas_topics = ""
+projects = ""
+library = ""
+notes = ""
+keychain_service = "ossync-notion"
+# Writes are refused unless the data source is listed here. Start with none, try the app
+# in dry run, then add your databases one list at a time.
+allow_writes_to = []             # Local Path / Local Folder
+allow_structure_writes_to = []   # new pages, titles, the Area relation
+allow_library_writes_to = []     # add Projects / Topics / Areas to a reading (never remove)
+# Template for new pages: a template name, a template ID, "default" or "none".
+project_template = "Project Template"
+topic_template = "Topic Template"
+
+[zotero]
+# Set to false if you don't use Zotero.
+enabled = true
+# Zotero's data folder (holds zotero.sqlite and storage/). The app reads a
+# copy of the database, never the original.
+data_dir = "~/Zotero"
+# Zotero's Linked Attachment Base Directory. Empty: read it from Zotero's prefs.js.
+linked_base_dir = ""
+# Zotero 10 local API, for creating collections and filing items.
+local_api = "http://localhost:23119/api/"
+# Write Library/_OS_index.md in every linked Project and Topic folder.
+write_index = true

@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+# Personal, never in this repository
+ossync.toml
+journal.log
+state/
+snapshots/
+sandbox/

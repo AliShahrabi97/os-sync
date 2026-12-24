@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ossync"
+version = "0.7.0"
+description = "OS Sync: keeps a Desktop filing system and a Notion OS in step"
+requires-python = ">=3.9"
+dependencies = []  # standard library only
+
+[project.optional-dependencies]
+toml = ["tomli>=1.1; python_version < '3.11'"]
+
+[project.scripts]
+ossync = "ossync.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
