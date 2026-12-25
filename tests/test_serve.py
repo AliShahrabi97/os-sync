@@ -286,9 +286,11 @@ class TestNotSetUp(unittest.TestCase):
         v = not_set_up_view(["No Areas: add them.", "No Notion database for projects."])
         self.assertEqual(v["headline"], "Not set up yet")
         (sec,) = v["sections"]
-        self.assertEqual([r["title"] for r in sec["rows"]][:2], ["No Areas: add them.", "No Notion database for projects."])
+        self.assertEqual([r["title"] for r in sec["rows"]], ["No Areas: add them.", "No Notion database for projects."])
         self.assertTrue(all(r["buttons"] == [] for r in sec["rows"]))
-        self.assertEqual(v["badge"], 0)
+        self.assertEqual(v["badge"], 2)              # not "Nothing needs you"
+        self.assertIsNone(sec["rows"][0]["detail"])
+        self.assertIn("Nothing is synced until then", sec["rows"][1]["detail"])
 
     def test_answers_every_command(self):
         sent = []

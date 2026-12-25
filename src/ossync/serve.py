@@ -189,11 +189,11 @@ def panel_view(st: dict, apply: bool) -> dict:
 
 def not_set_up_view(problems: List[str]) -> dict:
     """The panel of an app that has no settings yet: what is missing, nothing to click."""
-    rows = [_row(f"setup-{n}", text) for n, text in enumerate(problems)]
-    rows.append(_row("setup-later", "Nothing is synced until then.",
-                     "A setup assistant comes in a later version. For now the settings file is "
-                     "written by hand: see config.example.toml on the app's GitHub page."))
-    return {"event": "view", "headline": "Not set up yet", "syncing": False, "badge": 0,
+    later = ("Nothing is synced until then. A setup assistant comes in a later version; for now the "
+             "settings file is written by hand: see config.example.toml on the app's GitHub page.")
+    rows = [_row(f"setup-{n}", text, later if n == len(problems) - 1 else None) for n, text in enumerate(problems)]
+    # The count is what is missing: the panel shows "Nothing needs you" only when it is 0.
+    return {"event": "view", "headline": "Not set up yet", "syncing": False, "badge": len(rows),
             "errors": [], "root": None, "sections": [_section("setup", "Before the first sync", rows)]}
 
 

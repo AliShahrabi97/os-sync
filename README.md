@@ -27,6 +27,8 @@ planned; until then the settings file is written by hand (`config.example.toml`)
    **Open Anyway** next to "OS Sync was blocked". Confirm with your password.
    This is needed only once.
 5. The app opens in the menu bar. Until it is set up, it shows **Not set up yet** and does nothing.
+   On a MacBook with a notch the icon can be hidden behind it: open the app again from
+   Applications and the panel appears in a window.
 
 The app carries its own copy of Python (see `THIRD_PARTY_NOTICES.md`); nothing else is needed.
 
